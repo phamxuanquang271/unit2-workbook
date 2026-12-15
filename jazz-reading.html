@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261215183334';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261215225833';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -1319,7 +1319,7 @@ const P={sub:false,showPsg:WIDE(),marks:null};  // máy tính: bài đọc luôn
 const evList=n=>{const e=ANS[n]&&ANS[n].ev;return e?[].concat(e):[]};
 
 function passageHTML(hl){
-  return CH.map((c,ci)=>c.gap&&!(P.marks&&c.gap in P.marks)?`<p class="gapbx"><b>${c.gap}</b></p>`:`${c.newPara===false?' ':'<p>'}${c.gap?`<b class="pl">${c.gl}</b> `:''}${c.L?`<b class="pl">${c.L}</b> `:''}${c.s.map((s,si)=>{const h=esc(s),on=hl&&hl.some(e=>s.includes(e));return `<span class="ps" id="ps-${ci}-${si}">${on?`<mark>${h}</mark>`:h}</span>`}).join(' ')}`).join('');
+  return CH.map((c,ci)=>c.gap&&!(P.marks&&c.gap in P.marks)?`<p class="gapbx"><b>${c.gap}</b></p>`:`${c.newPara===false?' ':'<p>'}${c.gap?`<b class="pl">${c.gl}</b> `:''}${c.L?`<b class="pl">${c.L}</b> `:''}${c.h?`<b>${esc(c.h)}</b><br>`:''}${c.s.map((s,si)=>{const h=esc(s).replace(/&lt;(\/?)(b|i)&gt;/g,'<$1$2>'),on=hl&&hl.some(e=>s.replace(/<\/?[bi]>/g,'').includes(e)||s.includes(e));return `<span class="ps" id="ps-${ci}-${si}">${on?`<mark>${h}</mark>`:h}</span>`}).join(' ')}`).join('');
 }
 // nghĩa của các chữ cái trong bài nối từ: '<b>a</b> small pieces · <b>b</b> lasting …' (chỉ khi đủ mọi chữ cái)
 function meanings(g){const L=g.letters||'',M={};String(g.inst||'').replace(/<b>([a-zA-Z])<\/b>\s*([^·<]+)/g,(_,k,t)=>{M[k]=t.trim()});return L&&[...L].every(k=>M[k])?M:null}
