@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261217120251';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261217151652';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -658,7 +658,7 @@ const css=document.createElement('style');css.textContent=`
 .wbAct{display:flex;gap:6px;align-items:flex-start}
 .wbAct button{border:1px solid #d8d0c0;background:#fff;border-radius:8px;padding:5px 8px;font:600 12.5px system-ui,sans-serif;cursor:pointer;color:#1f3b36}
 .wbAct button.on{background:#3e8e5e;color:#fff;border-color:#3e8e5e}
-.wbEmpty{padding:24px;text-align:center;color:#7a7060}
+.wbEmpty{padding:24px;text-align:center;color:#7a7060}.wbEmpty img{display:block;margin:0 auto 8px;width:96px;height:110px;object-fit:contain}
 .wbCard{perspective:1200px;margin:10px auto 14px;max-width:520px}
 .wbInner{position:relative;min-height:260px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
 .wbInner.flip{transform:rotateY(180deg)}
@@ -843,7 +843,7 @@ function renderList(){
       ${m?`<div class="wbVi">${esc(m.vi)}</div>${m.en?`<div class="wbEn">${esc(m.en)}</div>`:''}`:`<div class="wbEn">Đang tra nghĩa… (cần mạng)</div>`}
       ${exOf(x)?`<div class="wbCtx">${q(exOf(x),x.w)}</div>`:''}</div>
       <div class="wbAct"><button data-a="say" title="Nghe">🔊</button>${VIEW?'':`<button data-a="k" class="${x.k?'on':''}" title="Đánh dấu đã thuộc">${x.k?'✓ Đã thuộc':'Đã thuộc?'}</button><button data-a="del" title="Xoá khỏi sổ">✕</button>`}</div></div>`}).join('')).join('')
-      :'<div class="wbEmpty">Sổ từ đang trống. Bôi đen một từ chưa biết trong bài rồi bấm <b>＋ Sổ từ</b> để thêm.</div>'}</div>`;
+      :'<div class="wbEmpty"><img src="'+(window.__HINH||'https://phamxuanquang271.github.io/homework/hinh/')+'so-tu.webp" alt="" onerror="this.remove()">Sổ từ đang trống. Bôi đen một từ chưa biết trong bài rồi bấm <b>＋ Sổ từ</b> để thêm.</div>'}</div>`;
   $('#wbX').onclick=close;
   if($('#wbGo'))$('#wbGo').onclick=()=>review(false);if($('#wbAll'))$('#wbAll').onclick=()=>review(true);
   PANEL.querySelectorAll('.wbRow').forEach(row=>row.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -1803,13 +1803,13 @@ document.addEventListener('pointerdown',()=>auInit());
     /* ---------- giao diện nhắc ---------- */
     var css = '#hwwT{position:fixed;left:50%;bottom:18px;transform:translate(-50%,150%);z-index:2147483646;width:min(460px,calc(100vw - 24px));background:#fff;color:#22201b;border-radius:14px;' +
       'box-shadow:0 12px 34px -8px rgba(20,40,36,.4);border-left:5px solid #f5b335;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}' +
-      '#hwwT.on{transform:translate(-50%,0)}#hwwT .i{font-size:24px;line-height:1}#hwwT b{display:block;font-size:15px}#hwwT p{margin:2px 0 0;color:#4a463e;font-size:13.5px}' +
+      '#hwwT.on{transform:translate(-50%,0)}#hwwT .i{font-size:24px;line-height:1}#hwwT .i img{width:48px;height:48px;object-fit:contain;display:block}#hwwT b{display:block;font-size:15px}#hwwT p{margin:2px 0 0;color:#4a463e;font-size:13.5px}' +
       '#hwwT .x{margin-left:auto;border:0;background:none;color:#8a8377;font-size:16px;cursor:pointer;padding:0 2px}' +
       '.hwwB{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:inherit}.hwwB button{font:inherit;font-weight:600;font-size:13.5px;border-radius:10px;border:1.5px solid #1f3b36;background:#1f3b36;color:#fff;padding:7px 13px;cursor:pointer}' +
       '.hwwB button.alt{background:#fff;color:#1f3b36}.hwwB button:disabled{opacity:.45;cursor:not-allowed}' +
       '#hwwD{position:fixed;inset:0;z-index:2147483646;background:rgba(20,40,36,.45);display:flex;align-items:center;justify-content:center;padding:20px;font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}' +
       '#hwwD .bx{background:#fff;color:#22201b;border-radius:18px;padding:20px 20px 16px;max-width:360px;text-align:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.4);justify-content:center}' +
-      '#hwwD .i{font-size:40px}#hwwD h4{font-size:19px;margin:4px 0 6px}#hwwD p{margin:0 0 14px;color:#4a463e}';
+      '#hwwD .i{font-size:40px}#hwwD .i img{width:110px;height:110px;object-fit:contain}#hwwD h4{font-size:19px;margin:4px 0 6px}#hwwD p{margin:0 0 14px;color:#4a463e}';
     css += css.slice(css.indexOf('#hwwD{')).replace(/#hwwD/g, '#hwwA');
     var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
     var MSG = {
@@ -1821,6 +1821,8 @@ document.addEventListener('pointerdown',()=>auInit());
         'Em đang bấm Đã thuộc rất nhanh. Những từ em chưa chắc, cứ bấm Chưa thuộc để gặp lại, không sao cả.', 'Em hiểu rồi']
     };
     var ON = { fast: 1, away: 1, flash: 1 };
+    var PIC = { fast: 'nhac-nhanh', away: 'nhac-tu-lam', flash: 'nhac-lat', ask: 'ngu-gat' };  // hình minh hoạ (site-homework/hinh)
+    function ic(k, e) { return PIC[k] ? '<img src="' + (window.__HINH||'https://phamxuanquang271.github.io/homework/hinh/') + PIC[k] + '.webp" alt="' + e + '" onerror="this.outerHTML=this.alt">' : e; }
     var shown = {}, lastNudge = 0, tT = 0;
     function close() { var t = document.getElementById('hwwT'); if (t) t.classList.remove('on'); var d = document.getElementById('hwwD'); if (d) d.remove(); }
     /* nudge(loại, {text, btns:[[nhãn, hàm]], force}) → true nếu đã hiện */
@@ -1835,14 +1837,14 @@ document.addEventListener('pointerdown',()=>auInit());
       var host = document.body || document.documentElement, el;
       if (lvl2) {
         el = document.createElement('div'); el.id = 'hwwD'; el.setAttribute('role', 'alertdialog');
-        el.innerHTML = '<div class="bx"><div class="i">' + m[0] + '</div><h4>' + m[1] + '</h4><p>' + text + '</p>' + bh + '</div>';
+        el.innerHTML = '<div class="bx"><div class="i">' + ic(k, m[0]) + '</div><h4>' + m[1] + '</h4><p>' + text + '</p>' + bh + '</div>';
         host.appendChild(el);
         if (m[5]) { var b0 = el.querySelector('[data-b="0"]'), lb = b0.textContent, c = m[5]; b0.disabled = true; b0.textContent = lb + ' (' + c + ')';
           var iv = setInterval(function () { c--; if (c <= 0) { clearInterval(iv); b0.disabled = false; b0.textContent = lb; } else b0.textContent = lb + ' (' + c + ')'; }, 1000); }
       } else {
         el = document.getElementById('hwwT'); if (!el) { el = document.createElement('div'); el.id = 'hwwT'; el.setAttribute('role', 'status'); host.appendChild(el); }
         el.className = '';
-        el.innerHTML = '<span class="i">' + m[0] + '</span><div><b>' + m[1] + '</b><p>' + text + '</p>' + bh + '</div><button class="x" data-x title="Đóng">✕</button>';
+        el.innerHTML = '<span class="i">' + ic(k, m[0]) + '</span><div><b>' + m[1] + '</b><p>' + text + '</p>' + bh + '</div><button class="x" data-x title="Đóng">✕</button>';
         void el.offsetWidth; el.classList.add('on'); clearTimeout(tT); if (!btns) tT = setTimeout(close, 8000);
       }
       el.onclick = function (e) {
@@ -1909,7 +1911,7 @@ document.addEventListener('pointerdown',()=>auInit());
     function ask(onYes) {
       var old = document.getElementById('hwwA'); if (old) old.remove();
       var el = document.createElement('div'); el.id = 'hwwA'; el.setAttribute('role', 'alertdialog');
-      el.innerHTML = '<div class="bx"><div class="i">💤</div><h4>Em còn đang học không?</h4><p>Đã 3 phút chưa thấy em thao tác trên bài. ' +
+      el.innerHTML = '<div class="bx"><div class="i">' + ic('ask', '💤') + '</div><h4>Em còn đang học không?</h4><p>Đã 3 phút chưa thấy em thao tác trên bài. ' +
         'Khi em không học, đồng hồ tạm dừng. Em vẫn đang đọc thì bấm nút dưới đây để tính giờ tiếp nhé.</p><div class="hwwB"><button data-y>Em đang học</button></div></div>';
       (document.body || document.documentElement).appendChild(el);
       var done = function () { if (el.parentNode) el.remove(); };
