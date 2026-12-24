@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261225025211';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261225032418';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -1742,7 +1742,7 @@ document.addEventListener('pointerdown',()=>{if(!window.SFX)auInit()});   // đ�
     try {
       if (w.speechSynthesis && w.speechSynthesis.speaking) return true;
       var L = [].slice.call(w.document.querySelectorAll('audio,video')).concat(w.__hwMed || []);
-      for (var i = 0; i < L.length; i++) if (!L[i].paused && !L[i].ended && !L[i].muted && L[i].volume > 0) return true;
+      for (var i = 0; i < L.length; i++) if (!L[i].paused && !L[i].ended && !L[i].error && L[i].readyState > 2 && !L[i].muted && L[i].volume > 0) return true;   // tệp tiếng lỗi hoặc đang chờ mạng thì không phải đang nghe
       if (dep < 3) { var f = w.document.querySelectorAll('iframe');
         for (var j = 0; j < f.length; j++) { var c = f[j].contentWindow; if (c) { patch(c); if (playingIn(c, dep + 1)) return true; } } }
     } catch (e) {}
